@@ -1,4 +1,41 @@
- function kolbe(n) {
+let numbers =[3, 5, 10 , 2 , 8];
+
+let somma = numbers.reduce((acc, num)=> acc + num)
+
+
+console.log(somma);
+
+
+
+let media = somma / numbers.length
+
+let valoriMinoriMedia = numbers.filter(num => num < media)
+
+console.log(valoriMinoriMedia);
+
+
+
+
+
+
+
+/* let numbers =[3,7, -2,5,8,1,2,6,-4, 4];
+
+let sorted = numbers.sort((a, b)=> a -b)
+
+console.log(sorted);
+
+let sorted1 = numbers.sort((a, b)=> b -a);
+
+console.log(sorted1); */
+
+
+
+
+
+
+
+/*  function kolbe(n) {
     n = prompt(`inserisci il numero`)
     if (n < 10) {
         return`1 cifra`
@@ -17,7 +54,7 @@
 
 n = 20;
 
-console.log(kolbe(n));
+console.log(kolbe(n)); */
 
  
 
