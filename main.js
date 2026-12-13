@@ -1,4 +1,23 @@
-let numbers =[3, 5, 10 , 2 , 8];
+let persona = {
+    nome: `maxi`,
+    cognome: `ngolo`,
+    eta: 25,
+
+    presentarci: function () {
+        console.log(`ciao, mi chiamo ${this.nome} ${this.cognome} e ho ${this.eta} anni`);
+        
+        
+    }
+}
+
+persona.presentarci()
+
+
+
+
+
+
+/* let numbers =[3, 5, 10 , 2 , 8];
 
 let somma = numbers.reduce((acc, num)=> acc + num)
 
@@ -12,7 +31,7 @@ let media = somma / numbers.length
 let valoriMinoriMedia = numbers.filter(num => num < media)
 
 console.log(valoriMinoriMedia);
-
+ */
 
 
 
