@@ -1,4 +1,128 @@
-let persona = {
+let name =`maxi`
+let number = 12548769;
+
+
+/* let check =number(prompt(premi 1 se vuoi eliminare o aggiungere un numero \n, premi 2 se vuoi modificare un contatto)) */
+
+
+
+let rubrica = {
+    listaContatti : [
+        {name: `maxi`, number: 1245782},
+        {name: `sarah`, number: 12658983},
+        {name: `kolbe`, number: 9586282}
+    ],
+    showAllContact:function () {
+        this.listaContatti.forEach(contatto =>{
+            console.log(`${contatto.name} : ${contatto.number}`);
+            
+        })
+    },
+
+    showContact: function (nome) {
+
+        let contatto = this.listaContatti.find(contatto => contatto.name == nome
+        )
+
+        if (contatto) {
+
+            console.log(`CONTATTO TROVATO : ${contatto.name} : ${contatto.number}`);
+            
+            
+        }else{
+            console.log(`CONTATTO NON TROVATO`);
+            
+        }
+        
+    },
+
+    removeAddContacts: function (nome, numero) {
+
+        let contatto = this.listaContatti.find(contatto => contatto.name == nome )
+        let index = this.listaContatti.indexOf(contatto)
+
+        if (contatto) {
+            this.listaContatti.splice(index, 1)
+
+            console.log(`CONTATTO ELIMINATO`);
+            
+            
+        } else{
+            this.listaContatti.push({name:nome , number:numero})
+
+            console.log(`CONTATTO AGGIUNTO`);
+            
+        }
+
+        
+    },
+
+    editContacts :function (nome, Newnumber) {
+        let contatto = this.listaContatti.find(contatto =>contatto.name == nome)
+
+        if (contatto) {
+
+            console.log(`CONTATTO MODIFICATO`);
+            contatto.number = Newnumber
+            
+            
+        }else{
+            console.log(`CONTATTO NON TROVATO`);
+            
+        }
+        
+    }
+}
+
+
+rubrica.showAllContact()
+rubrica.showContact(`maxi`)
+rubrica.removeAddContacts(name, number)
+rubrica.editContacts()
+
+rubrica.showAllContact()
+
+
+
+/* rubrica.showContact(name)
+
+
+
+switch (check) {
+    case 1:
+        name = prompt(`inserisci il nome del contatto`)
+        number = prompt(`inserisci il numero del contatto`)
+        rubrica.removeAddContacts(name, number)
+        
+        
+    break;
+
+    case 2 : 
+
+        name = prompt(`inserisci il nome del contatto`)
+        number = prompt(`inserisci il numero del contatto`)
+        rubrica.editContacts(name, number)
+
+}
+
+
+rubrica.showAllContact()
+
+
+
+
+ */
+
+
+
+
+
+
+
+
+
+
+/* let persona = {
     nome: `maxi`,
     cognome: `ngolo`,
     eta: 25,
@@ -11,7 +135,7 @@ let persona = {
 }
 
 persona.presentarci()
-
+ */
 
 
 
