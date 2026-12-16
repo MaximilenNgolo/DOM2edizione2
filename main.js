@@ -1,12 +1,110 @@
-let name =`maxi`
-let number = 12548769;
+let bowling = {
+
+     Players : [
+
+        {name : `maxi`, scores : []},
+        {name : `gabro`, scores : []},
+        {name : `alessandro`, scores : []},
+        {name : `alessio`, scores : []},
+        {name : `exauce`, scores : []},
+        {name : `jibril`, scores : []},
+        {name : `nathan`, scores : []},
+        {name : `jonathan`, scores : []}
+
+
+
+
+
+    ],
+
+
+    creaPunteggio : function () {
+        this.Players.forEach(giocatore =>{
+            for (let i = 0; i <= 10; i++) {
+                giocatore.scores.push(Math.floor(Math.random() *(10 - 1 + 1) + 1))
+                
+            }
+           /*  console.log(giocatore.scores); */
+            
+        })
+    },
+
+    nuovoGiocatore :function (nome) {
+        let newPlayer = { name : nome, scores : []}
+        for (let i = 0; i <= 10; i++) {
+                newPlayer.scores.push(Math.floor(Math.random() *(10 - 1 + 1) + 1))
+                
+        
+    }
+    this.Players.push(newPlayer)
+    /* console.log(newPlayer.scores); */
+    
+
+},
+
+ punteggioFinale : function () {
+
+    this.Players.forEach(giocatore =>{
+        let tot = giocatore.scores.reduce((acc, num)=> acc + num)
+        giocatore.totale = tot
+/* 
+        console.log(giocatore.totale); */
+        
+    })
+    this.Players.sort((a,b)=> b.totale - a.totale)
+    
+ },
+
+ vincitore : function () {
+    let winner =this.Players[0]
+    console.log(`IL VINCITORE è ${winner.name}, con ${winner.totale}`);
+    
+    
+ },
+
+ CLASSIFICA : function () {
+    console.log(`CLASSIFICA FINALE :` );
+    this.Players.forEach(giocatore =>{
+        console.log(`${giocatore.name} con ${giocatore.totale}`);
+        
+    })
+    
+
+ }
+   
+
+ }
+
+
+
+bowling.creaPunteggio()
+
+bowling.nuovoGiocatore(`Mario`)
+bowling.punteggioFinale()
+bowling.vincitore()
+bowling.CLASSIFICA()
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* let name =`maxi`
+let number = 12548769; */
 
 
 /* let check =number(prompt(premi 1 se vuoi eliminare o aggiungere un numero \n, premi 2 se vuoi modificare un contatto)) */
 
 
 
-let rubrica = {
+/* let rubrica = {
     listaContatti : [
         {name: `maxi`, number: 1245782},
         {name: `sarah`, number: 12658983},
@@ -81,7 +179,7 @@ rubrica.removeAddContacts(name, number)
 rubrica.editContacts()
 
 rubrica.showAllContact()
-
+ */
 
 
 /* rubrica.showContact(name)
